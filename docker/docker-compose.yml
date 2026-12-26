@@ -1,0 +1,40 @@
+# Official reference: https://docs.fossbilling.org/getting-started/docker/
+# Local POC sandbox only. Do NOT use production credentials or expose ports publicly.
+# After pulling images for the first time, record the image digests in docs/daily-progress.md
+# or pin them here for reproducibility.
+
+services:
+  fossbilling:
+    image: fossbilling/fossbilling:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - fossbilling:/var/www/html
+    depends_on:
+      - mariadb
+
+  mariadb:
+    image: mariadb:lts
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${MARIADB_DATABASE:-fossbilling_poc}
+      MARIADB_USER: ${MARIADB_USER:-fossbilling}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD:?set-MARIADB_PASSWORD-in-docker/.env}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - mariadb:/var/lib/mysql
+
+  mailpit:
+    # Official reference: https://mailpit.axllent.org/docs/install/docker/
+    # Local email capture only. No external relay or forwarding configured.
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8025:8025"
+    expose:
+      - "1025"
+
+volumes:
+  fossbilling:
+  mariadb:
