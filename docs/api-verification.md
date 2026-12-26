@@ -1,17 +1,27 @@
 # API Verification
 
-> **Verification Status:** **Pending Verification.** FOSSBilling is not installed yet, and no API requests have been executed.
+> **Verification Status:** Official documentation reviewed on `2026-12-26`. Documented features are marked **Documented - Runtime Verification Pending**. No API requests have been executed yet (FOSSBilling is not installed).
+>
+> **Reference:** `https://docs.fossbilling.org/extensions-and-development/api/`
+
+## Documented REST API Access & Authentication
+
+| Area | Documented Behavior | Status |
+| --- | --- | --- |
+| Guest API (`/api/guest/...`) | Public endpoints require no auth. Sensitive guest operations (`client/login`, `client/create`, `staff/login`, `cart/add_item`, `cart/remove_item`, `cart/apply_promo`) require a session cookie + session-bound CSRF token. | Documented - Runtime Verification Pending |
+| Client & Admin API (`/api/client/...`, `/api/admin/...`) | Server-to-server calls use **HTTP Basic Authentication** over HTTPS: HTTP user `client` or `admin`, HTTP password = profile **API Key**. CSRF tokens are **not** required for API-key auth. | Documented - Runtime Verification Pending |
+| Browser Session Calls | Internal client/admin calls use native session cookies and require a matching CSRF token (`CSRFToken` JSON body/form/query param or `X-CSRF-Token` header; handled automatically by `fossbilling.js` / `api.js`). | Documented - Runtime Verification Pending |
 
 ## Target Capabilities to Verify (Phase 3)
 
 | Area | Endpoint / Capability | Auth Method | Status | Notes |
 | --- | --- | --- | --- | --- |
-| Authentication | Admin API access & API key usage | TBD | Pending Verification | Verify header/basic auth requirements |
-| Clients | Fetch client details & phone number | TBD | Pending Verification | Needed for WhatsApp recipient lookup |
-| Invoices | List/get invoices & payment status | TBD | Pending Verification | Verify fields for billing alerts |
-| Orders / Services | List/get order status & metadata | TBD | Pending Verification | Verify activation/suspension fields |
-| Support Tickets | List/get tickets | TBD | Pending Verification | Required for ticket tracking |
-| Support Tickets | Create ticket / post reply | TBD | Pending Verification | Required for two-way ticket sync |
+| Authentication | Admin & Client API key auth over HTTPS / local sandbox | HTTP Basic Auth (`admin`/`client` + API key) | Documented - Runtime Verification Pending | Test against local FOSSBilling sandbox |
+| Clients | Fetch client details & phone number | Admin API (Basic Auth) | Pending Verification | Confirm exact endpoint and phone fields |
+| Invoices | List/get invoices & payment status | Admin API (Basic Auth) | Pending Verification | Confirm fields for billing alerts |
+| Orders / Services | List/get order status & metadata | Admin API (Basic Auth) | Pending Verification | Confirm activation/suspension/renewal fields |
+| Support Tickets | List/get tickets | Admin / Client API | Pending Verification | Required for ticket tracking |
+| Support Tickets | Two-way create ticket / post reply operations | Admin / Client API | Pending Verification | Required for two-way ticket sync |
 | Error Handling | Rate limits, status codes, error format | TBD | Pending Verification | Record real responses in `api-testing/` |
 
 ## Artifacts Location

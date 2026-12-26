@@ -37,6 +37,15 @@
   - **Correction:** Added **Getting Started (Current Phase)** covering clone, branch verification, prerequisite checks, and noting that dependency installation and Docker setup are pending.
 - **Non-blocking note:** Git reported an LF-to-CRLF line-ending warning on `README.md` for Windows.
 
+### Official Documentation Review Updates
+- Reviewed official FOSSBilling references for REST API, Event Hooks, and Email Templates:
+  - `https://docs.fossbilling.org/extensions-and-development/api/`
+  - `https://docs.fossbilling.org/extensions-and-development/event-hooks/`
+  - `https://docs.fossbilling.org/admin-guide/email-templates/`
+- Updated `docs/api-verification.md`, `docs/webhook-verification.md`, `docs/notification-mapping.md`, and `docs/support-ticket-integration.md`.
+- Marked documented REST API auth/CSRF rules, event hook patterns/names, Twig email template variables, and unified support ticket hook structure as **Documented - Runtime Verification Pending**.
+- Kept universal outbound HTTP webhooks and two-way ticket API operations marked **Pending Verification**.
+
 ### Pending Tasks
 - Resolve missing/unverified prerequisites (`npm`, `Docker`, `Docker Compose`) before starting Phase 2.
 - Review Phase 1 files and approve any changes before committing/pushing to Git.

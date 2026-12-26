@@ -1,6 +1,10 @@
 # Support Ticket Integration
 
-> **Verification Status:** **Pending Verification.** Design outline only; no ticket sync logic has been implemented or tested.
+> **Verification Status:** Official Event Hooks docs note support/helpdesk hooks under a unified client/guest ticketing structure (**Documented - Runtime Verification Pending**). **Two-way ticket API operations remain Pending Verification.** Design outline only; no ticket sync logic has been implemented or tested.
+>
+> **References:**
+> - `https://docs.fossbilling.org/extensions-and-development/event-hooks/`
+> - `https://docs.fossbilling.org/extensions-and-development/api/`
 
 ## Objective
 
