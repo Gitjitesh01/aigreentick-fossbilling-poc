@@ -87,6 +87,32 @@
 - **Status:** Phase 2 runtime setup marked **Complete**.
 - **Remaining Pending Verification (Phase 3+):** Business-event emails, API calls, support ticket operations, event hooks, and webhooks.
 
+---
+
+## 2026-12-29 — Revised Integration Scope & Status Update
+
+### Context & Verified State
+- **Previous commit:** `39e3169` (Phase 1 and Phase 2 completion preserved).
+- **Container status:** Existing `fossbilling`, `mariadb`, and `mailpit` containers verified running for **2 days**; Mailpit **healthy**.
+- **Previously verified in sandbox:** Client creation, welcome email, product creation, and addon creation.
+
+### Revised Integration Scope Documented
+- Updated `README.md`, `docs/project-overview.md`, `docs/development-roadmap.md`, `docs/api-verification.md`, `docs/notification-mapping.md`, `docs/webhook-verification.md`, and `docs/support-ticket-integration.md`.
+- Core scope: integrate authorized existing FOSSBilling installations without replacing their billing system or requiring customer re-registration; map customers via `tenant_id`, `client_id`, `email`, `verified_phone`, and `whatsapp_consent`; deliver billing, expiry, renewal, and payment notifications via existing AI GreenTick WhatsApp platform; provide two-way WhatsApp support ticket integration.
+- Testing priority: BCC capture and sent-email logging using local Mailpit + synthetic data only; investigate email APIs and template parameters.
+- Production/security rule: prefer allowlisted structured event hooks and REST APIs; **do not forward authentication or password-reset emails**.
+
+### Pending Verification
+- Saved pricing
+- REST API calls (including customer mapping & email APIs)
+- BCC capture and sent-email logging
+- Event hooks and universal outbound webhooks
+- Two-way support ticket API operations
+- WhatsApp delivery
+
+### Restrictions Confirmed
+- Documentation only; no Docker or database changes, no code implementation, no secrets access, no external requests, no commits or pushes.
+
 ### Pending Tasks
 - Resolve missing/unverified prerequisites (`npm`, `Docker`, `Docker Compose`) before starting Phase 2.
 - Review Phase 1 files and approve any changes before committing/pushing to Git.

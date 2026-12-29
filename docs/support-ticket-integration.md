@@ -8,7 +8,9 @@
 
 ## Objective
 
-Validate a **two-way support ticket workflow** between FOSSBilling and WhatsApp (via AI GreenTick) inside this isolated POC.
+Validate a **two-way WhatsApp support ticket workflow** between authorized existing FOSSBilling installations and the existing **AI GreenTick** WhatsApp platform inside this isolated POC (no customer re-registration).
+
+Customers are matched using **`tenant_id`**, **`client_id`**, **`email`**, **`verified_phone`**, and **`whatsapp_consent`**. Prefer allowlisted structured event hooks and REST APIs for production.
 
 ## Proposed Flow (To Be Validated)
 

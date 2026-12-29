@@ -10,11 +10,22 @@ This repository hosts an isolated Proof of Concept (POC) to validate integrating
 
 ## Goals
 
-1. Integrate FOSSBilling business notifications with AI GreenTick for WhatsApp communication.
-2. Validate FOSSBilling APIs, event hooks, and webhook capabilities in an isolated sandbox.
-3. Reuse existing billing and service notification payloads for WhatsApp message automation.
-4. Design and validate a two-way support ticket management workflow.
-5. Produce validated findings and a reusable design before touching the existing AI GreenTick application.
+1. Integrate **authorized existing FOSSBilling installations** without replacing their billing system or requiring customer re-registration.
+2. Fetch and map existing customers via REST APIs using **tenant ID**, **client ID**, **email**, **verified phone**, and **WhatsApp consent**.
+3. Deliver equivalent **billing, expiry, renewal, and payment** notifications through the existing **AI GreenTick WhatsApp platform**.
+4. Provide **two-way WhatsApp support ticket integration**.
+5. Prioritize testing **BCC capture** and **sent-email logging** using local **Mailpit** and synthetic data only, while investigating email APIs and template parameters.
+6. Prefer **allowlisted structured event hooks and REST APIs** for production (never forward authentication or password-reset emails).
+
+## Customer Identity Mapping (Target)
+
+| Field | Purpose | Status |
+| --- | --- | --- |
+| `tenant_id` | Isolates each authorized FOSSBilling installation in AI GreenTick | Pending Verification |
+| `client_id` | Stable FOSSBilling customer reference | Pending Verification |
+| `email` | Cross-check identifier from existing FOSSBilling record | Pending Verification |
+| `verified_phone` | E.164 WhatsApp recipient verified for the tenant | Pending Verification |
+| `whatsapp_consent` | Explicit opt-in flag before sending any WhatsApp message | Pending Verification |
 
 ## High-Level Architecture (Target POC)
 

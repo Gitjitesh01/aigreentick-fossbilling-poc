@@ -18,10 +18,12 @@
 - Recorded observed Docker image digests in `README.md` and `docs/daily-progress.md`.
 - Note: Windows `npm` remains missing/unverified for future Node.js phases.
 
-### Phase 3 — FOSSBilling API, Hook & Webhook Verification *(Not Started)*
-- Test FOSSBilling Admin/Client/Guest API authentication and key endpoints.
-- Document available FOSSBilling event hooks and payload structures.
-- Verify whether outbound webhooks exist natively or require a PHP connector/extension.
+### Phase 3 — FOSSBilling API, Email Capture, Hook & Webhook Verification *(Not Started)*
+- Prioritize testing **BCC capture** and **sent-email logging** using local **Mailpit** and synthetic data only.
+- Investigate FOSSBilling **email APIs** and **template parameters**.
+- Validate REST API customer fetch/mapping (`tenant_id`, `client_id`, `email`, `verified_phone`, `whatsapp_consent`) without requiring customer re-registration.
+- Document allowlisted structured event hooks and verify whether universal outbound webhooks exist natively or require a PHP connector/extension.
+- Verify authentication and password-reset emails are strictly excluded from any forwarding.
 - Store Postman collections in `postman/` and scripts/payloads in `api-testing/`.
 
 ### Phase 4 — Notification Mapping & Webhook Receiver Prototype *(Not Started)*

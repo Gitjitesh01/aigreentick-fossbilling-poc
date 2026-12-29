@@ -30,8 +30,16 @@
 | 11 | Support ticket replied (staff) | Support/helpdesk ticket reply hook (exact name to confirm) | `ticket_id`, `client_id`, `message`, `author` | Staff reply notification | Pending Verification |
 | 12 | Support ticket closed | Support/helpdesk ticket close hook (exact name to confirm) | `ticket_id`, `client_id`, `status` | Ticket closure notice | Pending Verification |
 
+## Notification Routing & Safety Rules
+
+- **POC testing priority:** Test **BCC capture** and **sent-email logging** using local **Mailpit** and synthetic data only, and inspect **email APIs** and **template parameters**.
+- **Production preference:** Prefer **allowlisted structured event hooks and REST APIs** over raw email scraping/forwarding.
+- **Explicit exclusions (NEVER forward):** **Authentication** emails (e.g., login alerts/OTPs) and **password-reset** emails must not be forwarded to WhatsApp.
+- **Recipient gating:** Deliver only when mapped by `tenant_id`, `client_id`, `email`, `verified_phone`, and `whatsapp_consent`.
+
 ## Data Mapping Notes
 
+- Previously verified in sandbox UI (not yet API-tested): client creation, welcome email, product creation, and addon creation. Saved pricing remains **Pending Verification**.
 - Phone number normalization (e.g., E.164 format using `AIGREENTICK_DEFAULT_COUNTRY_CODE`) is **Pending Verification**.
-- Opt-in/consent handling for WhatsApp notifications is **Pending Verification**.
+- Opt-in/consent handling (`whatsapp_consent`) for WhatsApp notifications is **Pending Verification**.
 - Exact FOSSBilling event names, hook argument structures, email template variable sets, and whether native renewal/reminder APIs or event hooks exist must be verified at runtime in Phase 3.

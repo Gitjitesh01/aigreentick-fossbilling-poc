@@ -17,8 +17,9 @@
 | Area | Endpoint / Capability | Auth Method | Status | Notes |
 | --- | --- | --- | --- | --- |
 | Authentication | Admin & Client API key auth over HTTPS / local sandbox | HTTP Basic Auth (`admin`/`client` + API key) | Documented - Runtime Verification Pending | Test against local FOSSBilling sandbox |
-| Clients | Fetch client details & phone number | Admin API (Basic Auth) | Pending Verification | Confirm exact endpoint and phone fields |
-| Invoices | List/get invoices & payment status | Admin API (Basic Auth) | Pending Verification | Confirm fields for billing alerts |
+| Clients | Fetch/map existing customers (`tenant_id`, `client_id`, `email`, `verified_phone`, `whatsapp_consent`) | Admin API (Basic Auth) | Pending Verification | No customer re-registration; verify phone & consent storage |
+| Email / Logging | Email APIs, sent-email logging & template parameter access | Admin API (Basic Auth) | Pending Verification | Investigate alongside local Mailpit BCC capture |
+| Invoices | List/get invoices, expiry, renewal & payment status | Admin API (Basic Auth) | Pending Verification | Confirm fields for billing alerts |
 | Orders / Services | List/get order status & metadata | Admin API (Basic Auth) | Pending Verification | Confirm activation/suspension/renewal fields |
 | Support Tickets | List/get tickets | Admin / Client API | Pending Verification | Required for ticket tracking |
 | Support Tickets | Two-way create ticket / post reply operations | Admin / Client API | Pending Verification | Required for two-way ticket sync |

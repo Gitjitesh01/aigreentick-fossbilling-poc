@@ -14,6 +14,12 @@
   - **Invoices (Admin):** `onBeforeAdminInvoiceApprove`, `onAfterAdminInvoiceApprove`, `onBeforeAdminInvoiceDelete` (plus subscription/transaction lifecycle hooks to verify at runtime).
   - **Support / Helpdesk:** Unified client/guest support ticket event hooks — exact hook names and payloads to verify at runtime.
 
+## Production Strategy & Exclusions
+
+- **Preferred production approach:** Allowlisted structured event hooks (`Service.php`) and REST APIs — do not rely on unparsed email forwarding in production.
+- **POC evaluation priority:** Test BCC capture and sent-email logging locally in Mailpit (synthetic data only) and inspect email APIs / template parameters.
+- **Security exclusion:** Do **not** forward authentication or password-reset emails.
+
 ## Key Questions to Answer (Phase 3)
 
 1. Does FOSSBilling natively emit universal outbound HTTP webhooks for billing/ticket events?

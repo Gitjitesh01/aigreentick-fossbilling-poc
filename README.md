@@ -9,11 +9,11 @@ Independent Proof of Concept (POC) repository for integrating **FOSSBilling** bu
 
 ## Project Objectives
 
-1. Integrate FOSSBilling business notifications with AI GreenTick for WhatsApp communication.
-2. Validate FOSSBilling APIs, event hooks, and webhook capabilities.
-3. Reuse existing billing and service notification data for WhatsApp automation.
-4. Develop two-way support ticket management.
-5. Validate the independent POC thoroughly before modifying the existing AI GreenTick application.
+1. Integrate authorized existing FOSSBilling installations with **AI GreenTick** without replacing their billing system or requiring customer re-registration.
+2. Fetch and map existing customers through REST APIs using **tenant ID**, **client ID**, **email**, **verified phone**, and **WhatsApp consent**.
+3. Deliver equivalent **billing, expiry, renewal, and payment** notifications through the existing AI GreenTick WhatsApp platform.
+4. Provide **two-way WhatsApp support ticket integration**.
+5. Validate FOSSBilling APIs, email capture/logging (local Mailpit + synthetic data), allowlisted event hooks, and webhook capabilities in an isolated POC before modifying the existing AI GreenTick application.
 
 ## Scope
 
@@ -159,7 +159,9 @@ sudo docker images --digests fossbilling/fossbilling mariadb
 - **Email / Mailpit:**
   - *UI-verified:* Queue limit `0`, max time `5 min`, retry limit `5`, logging `off`, default transport `SendMail`, alternatives `SMTP`, `SendGrid`, and `Custom`.
   - *Runtime-tested:* SMTP configured to `mailpit:1025` (local delivery only, no external relay); `EMAIL-001` test email captured successfully in Mailpit.
-- **Pending Verification (Phase 3+):** Business-event emails, API calls, support ticket operations, event hooks, and webhooks.
+- **Pending Verification (Phase 3+):** Saved pricing, API calls, BCC/sent-email capture, email APIs, business-event emails, support ticket operations, event hooks, webhooks, and WhatsApp delivery.
+- **Security Policy:** Do **not** forward authentication or password-reset emails. Prefer allowlisted structured event hooks and REST APIs for production.
+- **Status Snapshot (`2026-12-29`):** Previous commit `39e3169`. FOSSBilling, MariaDB, and Mailpit containers verified running for 2 days; Mailpit healthy. Previously verified: client creation, welcome email, product creation, and addon creation.
 
 ## Security Guidelines
 
